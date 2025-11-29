@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Responsive Portfolio — Lab 3</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+  /* ============================
+     Base / Mobile-first styles
+     ============================ */
+  :root{
+    --bg: #f5f6f8;
+    --card: #ffffff;
+    --primary: #0b56d9; /* main blue */
+    --accent: #ff6b4a;  /* accent orange */
+    --muted: #6b7280;
+    --radius: 0.75rem;
+    --max-width: 1100px;
+    --gap: 1.25rem;
+    --shadow: 0 6px 18px rgba(10,20,40,0.06);
+    --transition: 250ms cubic-bezier(.2,.9,.3,1);
+    font-size: 16px;
+  }
+
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    background: linear-gradient(180deg,var(--bg), #eef1f5);
+    color: #0f1724;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.45;
+  }
+
+  main{
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 1.25rem;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* =================
+     Header (Flexbox)
+     ================= */
+  header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:1rem;
+    background:var(--card);
+    padding:.75rem 1rem;
+    border-radius: .5rem;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 40;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:.75rem;
+  }
+  .logo {
+    width:44px;height:44px;border-radius:.5rem;background:linear-gradient(135deg,var(--primary),#0649b0);
+    display:grid;place-items:center;color:white;font-weight:800;font-size:1.05rem;
+    box-shadow: 0 6px 14px rgba(11,86,217,0.15);
+  }
+  nav ul{
+    list-style:none;margin:0;padding:0;display:flex;gap:.5rem;align-items:center;
+  }
+  nav a {
+    display:inline-block;padding:.5rem .7rem;border-radius:.45rem;color:var(--muted);
+    font-weight:600;font-size:.95rem;transition:all var(--transition);
+  }
+  nav a:hover{
+    color:var(--primary);
+    transform: translateY(-3px);
+  }
+  .cta{
+    background:var(--primary); color:white; padding:.5rem .9rem;border-radius:.5rem;
+    font-weight:700; box-shadow: 0 10px 20px rgba(11,86,217,0.08);
+  }
+  .cta:hover{ transform:translateY(-3px); box-shadow: 0 14px 24px rgba(11,86,217,0.12); }
+
+  /* =================
+     Hero (Flexbox)
+     ================= */
+  .hero{
+    display:flex;
+    align-items:center;
+    gap:1.25rem;
+    margin:1.25rem 0;
+    padding:1.25rem;
+    background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(250,250,250,0.9));
+    border-radius: .9rem;
+    box-shadow: var(--shadow);
+  }
+  .hero-left{
+    flex:1 1 55%;
+  }
+  .hero-right{
+    flex:0 0 140px;
+    display:flex;align-items:center;justify-content:center;
+  }
+
+  h1{
+    margin:.15rem 0 .4rem 0;
+    font-size:clamp(1.4rem, 3.2vw, 2.4rem);
+    line-height:1.05;
+  }
+  .intro-sub{
+    font-size:clamp(.9rem, 1.3vw, 1rem); color:var(--muted); margin-bottom:.75rem;
+  }
+
+  .role{
+    display:inline-block;
+    font-size:clamp(1.05rem, 2.1vw, 1.5rem);
+    font-weight:800;
+    letter-spacing:.2px;
+    margin-bottom:.5rem;
+    padding-right:.25rem;
+  }
+
+  /* animated highlight for role text */
+  @keyframes colorShift {
+    0%{ color: var(--primary); transform:scale(1); }
+    50%{ color: var(--accent); transform:scale(1.02); }
+    100%{ color: var(--primary); transform:scale(1); }
+  }
+  .role .animated {
+    display:inline-block;
+    animation: colorShift 3s ease-in-out infinite;
+    padding:.05rem .25rem;
+    border-radius:.35rem;
+  }
+
+  .hero-p {
+    color:var(--muted); font-size:0.98rem; margin-bottom: .9rem;
+  }
+
+  /* profile placeholder (SVG avatar) */
+  .avatar{
+    width:140px;height:140px;border-radius:50%;background:white;padding:8px;
+    display:grid;place-items:center;border:6px solid rgba(11,86,217,0.08);
+    box-shadow: 0 10px 18px rgba(15,20,36,0.06);
+  }
+
+  /* =================
+     Sections (Grid)
+     ================= */
+  section{
+    margin:1.5rem 0;
+    padding:1rem 0;
+  }
+  .section-title{ font-weight:700; font-size:1.05rem; margin-bottom:.9rem; color:#0b1b2e; }
+
+  /* Skills grid */
+  .skills-grid{
+    display:grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: .85rem;
+  }
+  .skill-card{
+    background:var(--card);
+    padding: .9rem;
+    border-radius: .6rem;
+    box-shadow: var(--shadow);
+    text-align:center;
+    transition: transform var(--transition), box-shadow var(--transition);
+  }
+  .skill-card h4{ margin: 0 0 .3rem 0; font-size: .98rem; }
+  .skill-card p{ margin:0; color:var(--muted); font-size:.88rem; }
+
+  .skill-card:hover{ transform: translateY(-6px); box-shadow: 0 20px 40px rgba(8,18,40,0.06); }
+
+  /* Projects grid uses CSS Grid */
+  .projects-grid{
+    display:grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+  .project{
+    background:var(--card);
+    min-height:110px;
+    padding:1rem;
+    border-radius:.6rem;
+    box-shadow: var(--shadow);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display:flex; flex-direction:column; justify-content:center;
+  }
+  .project:hover{ transform:translateY(-6px); box-shadow: 0 20px 40px rgba(8,18,40,0.06); }
+  .project h5{ margin:.15rem 0; font-weight:700; }
+  .project p{ margin:0; color:var(--muted); font-size:.92rem; }
+
+  /* Contact card */
+  .contact-card{
+    width:320px;
+    max-width:100%;
+    background:var(--card);
+    padding:1rem;
+    border-radius:.6rem;
+    box-shadow: var(--shadow);
+  }
+  .form-row{ display:flex; flex-direction:column; gap:.5rem; margin-bottom:.6rem; }
+  label{ font-size:.85rem; color:var(--muted); }
+  input[type="text"], input[type="email"], textarea{
+    padding:.6rem .7rem; border:1px solid #e6e9ee; border-radius:.45rem; font-size: .95rem;
+    outline: none; transition: box-shadow var(--transition), border-color var(--transition);
+    background: linear-gradient(180deg,#fff,#fafbfc);
+  }
+  input:focus, textarea:focus{ box-shadow: 0 6px 18px rgba(11,86,217,0.06); border-color: rgba(11,86,217,0.14); }
+
+  button[type="submit"]{
+    background:var(--primary); color:white;border:none;padding:.6rem .9rem;border-radius:.45rem;font-weight:700;
+    cursor:pointer; transition: transform var(--transition), box-shadow var(--transition);
+  }
+  button[type="submit"]:hover{ transform:translateY(-3px); box-shadow: 0 14px 26px rgba(11,86,217,0.12); }
+
+  /* Footer */
+  footer{
+    margin-top:1.4rem;
+    background: linear-gradient(180deg,var(--primary), #0649b0);
+    color:white;padding:.9rem;border-radius:.6rem; text-align:center;
+  }
+  .socials{ display:flex; gap:.5rem; justify-content:center; margin-top:.55rem; }
+
+  /* small utility */
+  .muted{ color:var(--muted); font-size:.95rem; }
+  .wrap{ display:flex; gap:1rem; align-items:flex-start; flex-wrap:wrap; justify-content:space-between; }
+
+  /* ======================
+     Desktop / larger screens
+     ====================== */
+  @media (min-width:700px){
+    .hero-right{ flex:0 0 220px; }
+    .hero{ padding:1.5rem; gap:2rem; }
+    .projects-grid{ grid-template-columns: repeat(2, 1fr); }
+    .skills-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+
+  @media (min-width:1000px){
+    main{ padding:1.5rem; }
+    .hero{ gap:3rem; align-items:center; }
+    .skills-grid{ grid-template-columns: repeat(4, 1fr); }
+    .projects-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ======================
+     Small screens adjustments
+     ====================== */
+  @media (max-width:699px){
+    header{ padding:.6rem; }
+    nav ul{ gap:.25rem; }
+    .hero { flex-direction:column; align-items:flex-start; }
+    .hero-right{ align-self:center; }
+    .skills-grid{ grid-template-columns: repeat(2, 1fr); }
+    .projects-grid{ grid-template-columns: 1fr; }
+    .contact-card{ width:100%; }
+  }
+
+  @media (max-width:420px){
+    .skills-grid{ grid-template-columns: 1fr; }
+    .hero-right{ width:120px;height:120px; }
+  }
+
+  /* small animated entrance for sections */
+  .fade-in{
+    opacity:0; transform: translateY(12px);
+    animation: fadeUp 700ms ease forwards;
+  }
+  .fade-in.delay-1{ animation-delay: 150ms; }
+  .fade-in.delay-2{ animation-delay: 300ms; }
+  .fade-in.delay-3{ animation-delay: 450ms; }
+
+  @keyframes fadeUp{
+    to{ opacity:1; transform: none; }
+  }
+
+  /* Scroll-to-top button */
+  .top-btn {
+    position:fixed; right:1rem; bottom:1rem; background:var(--primary); color:white; border:none; padding:.55rem .65rem;
+    border-radius: .5rem; box-shadow: 0 10px 20px rgba(11,86,217,0.12); cursor:pointer; display:none;
+  }
+  .top-btn.show{ display:block; }
+
+  /* small accessibility focus outline */
+  a:focus, button:focus, input:focus, textarea:focus{ outline: 3px solid rgba(11,86,217,0.12); outline-offset:2px; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">PK</div>
+    <div>
+      <div style="font-weight:700">My Portfolio</div>
+      <div style="font-size:.85rem;color:var(--muted)">Full Stack — Web UI</div>
+    </div>
+  </div>
+
+  <nav aria-label="Main navigation">
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a class="cta" href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero fade-in">
+    <div class="hero-left">
+      <div class="intro-sub">Hi, my name is</div>
+      <h1>Vivek kumar</h1>
+      <div class="role">I am a <span class="animated" aria-hidden="true">Full Stack Developer</span></div>
+      <p class="hero-p">I design and build modern, responsive web applications. I enjoy working with JavaScript, CSS, and modern frameworks to craft useful experiences that look great on any screen.</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap;">
+        <a href="#projects" class="cta" aria-label="View projects">View Projects</a>
+        <a href="#contact" style="padding:.5rem .85rem;border-radius:.5rem;background:transparent;border:1px solid rgba(11,86,217,0.12);font-weight:700;color:var(--primary)">Hire Me</a>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <!-- simple inline avatar -->
+      <div class="avatar" role="img" aria-label="Profile photo">
+        <svg width="108" height="108" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="120" height="120" rx="20" fill="#eef5ff"/>
+          <g transform="translate(6,6)">
+            <circle cx="54" cy="30" r="22" fill="#cfe3ff"/>
+            <rect x="26" y="56" width="56" height="36" rx="8" fill="#dbefff"/>
+            <path d="M16 56c0-8 22-14 38-14s38 6 38 14" fill="#b9d5ff"/>
+            <rect x="30" y="58" width="6" height="14" rx="2" fill="#fff"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="fade-in delay-1">
+    <div class="section-title">About Me</div>
+    <div class="wrap">
+      <div style="flex:1 1 60%">
+        <p class="muted">Hello! I'm John, a passionate web developer focused on building accessible, performant, and responsive interfaces. I enjoy transforming design and product ideas into working websites and apps. I use modern CSS (Flexbox & Grid), semantic HTML, and JavaScript to build user interfaces that adapt across devices.</p>
+      </div>
+
+      <div style="flex:0 0 320px">
+        <div style="background:var(--card);padding:1rem;border-radius:.6rem;box-shadow:var(--shadow)">
+          <h4 style="margin:0 0 .3rem 0">Quick Info</h4>
+          <p class="muted" style="margin:0">Location: India<br>Available for internship & freelance<br>Focus: Frontend & UI</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="fade-in delay-2">
+    <div class="section-title">My Skills</div>
+    <div class="skills-grid" role="list">
+      <div class="skill-card" role="listitem">
+        <h4>HTML</h4><p>Markup & Semantic Structure</p>
+      </div>
+      <div class="skill-card" role="listitem">
+        <h4>CSS</h4><p>Flexbox, Grid & Animations</p>
+      </div>
+      <div class="skill-card" role="listitem">
+        <h4>JavaScript</h4><p>ES6+, DOM, Fetch API</p>
+      </div>
+      <div class="skill-card" role="listitem">
+        <h4>Responsive Design</h4><p>Mobile-first, Media Queries</p>
+      </div>
+      <div class="skill-card" role="listitem">
+        <h4>Version Control</h4><p>Git & GitHub</p>
+      </div>
+      <div class="skill-card" role="listitem">
+        <h4>UI/UX</h4><p>Design Systems & Accessibility</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="fade-in delay-3">
+    <div class="section-title">My Projects</div>
+    <div class="projects-grid">
+      <article class="project">
+        <h5>Project 1 — Landing Page</h5>
+        <p>Responsive marketing page using HTML, CSS Grid, and vanilla JS for interactions.</p>
+      </article>
+
+      <article class="project">
+        <h5>Project 2 — Todo App</h5>
+        <p>Small single-page app demonstrating DOM manipulation, localStorage, and responsive UI.</p>
+      </article>
+
+      <article class="project">
+        <h5>Project 3 — Portfolio UI</h5>
+        <p>Modular components, accessible forms, and animations to enhance UX.</p>
+      </article>
+
+      <article class="project">
+        <h5>Project 4 — API Dashboard</h5>
+        <p>Fetch-based dashboard, dynamic cards, and responsive grid layout.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="fade-in">
+    <div class="section-title">Contact Me</div>
+    <div style="display:flex;gap:1.25rem;flex-wrap:wrap;align-items:flex-start;">
+      <form class="contact-card" id="contactForm" aria-label="Contact form">
+        <div class="form-row">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required>
+        </div>
+
+        <div class="form-row">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required>
+        </div>
+
+        <div class="form-row">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="4" placeholder="Write your message" required></textarea>
+        </div>
+
+        <div style="display:flex;gap:.5rem;align-items:center;justify-content:space-between;">
+          <div style="color:var(--muted);font-size:.88rem">I'll reply as soon as possible.</div>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+
+      <div style="min-width:220px;flex:1">
+        <div style="background:var(--card);padding:1rem;border-radius:.6rem;box-shadow:var(--shadow)">
+          <h4 style="margin:0 0 .5rem 0">Get in touch</h4>
+          <p class="muted" style="margin:0">Email: <a href="mailto:john.doe@example.com">john.doe@example.com</a><br>LinkedIn: <a href="#" aria-hidden="true">@johndoe</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div style="font-weight:700">© <span id="year"></span> John Doe. All rights reserved.</div>
+    <div class="socials" role="list" aria-label="Social links">
+      <a role="listitem" href="#" aria-label="LinkedIn" title="LinkedIn">LinkedIn</a>
+      <a role="listitem" href="#" aria-label="GitHub" title="GitHub">GitHub</a>
+      <a role="listitem" href="#" aria-label="Twitter" title="Twitter">Twitter</a>
+    </div>
+  </footer>
+</main>
+
+<button id="toTop" class="top-btn" aria-label="Back to top">Top</button>
+
+<script>
+  // Basic page interactions (single-file JS)
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Smooth scrolling for internal links
+  document.querySelectorAll('a[href^="#"]').forEach(a=>{
+    a.addEventListener('click', function(e){
+      const target = document.querySelector(this.getAttribute('href'));
+      if(target){
+        e.preventDefault();
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+      }
+    });
+  });
+
+  // Simple contact form handler (no server) - displays a friendly message
+  document.getElementById('contactForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    const name = this.name.value.trim();
+    const email = this.email.value.trim();
+    const message = this.message.value.trim();
+    if(!name || !email || !message){
+      alert('Please fill all fields.');
+      return;
+    }
+    // Simulate send
+    this.querySelector('button[type="submit"]').textContent = 'Sent!';
+    setTimeout(()=> {
+      this.reset();
+      this.querySelector('button[type="submit"]').textContent = 'Send';
+      alert('Thanks! Your message is ready to be sent (this demo does not submit to a server).');
+    }, 700);
+  });
+
+  // show top button after scrolling down
+  const topBtn = document.getElementById('toTop');
+  window.addEventListener('scroll', ()=> {
+    if(window.scrollY > 300) topBtn.classList.add('show');
+    else topBtn.classList.remove('show');
+  });
+  topBtn.addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+  // Progressive reveal: add fade-in once DOM content is loaded
+  // (class already on elements, but this ensures animation triggers)
+  window.addEventListener('load', ()=>{
+    document.querySelectorAll('.fade-in').forEach((el,i)=>{
+      // force repaint then add an inline style to run animation (already declared)
+      void el.offsetWidth;
+      el.style.opacity = '';
+    });
+  });
+
+  // Keyboard accessibility: pressing "t" scrolls to top (small helper)
+  window.addEventListener('keydown', (e)=> {
+    if(e.key.toLowerCase() === 't'){ window.scrollTo({top:0, behavior:'smooth'}); }
+  });
+</script>
+</body>
+</html>
